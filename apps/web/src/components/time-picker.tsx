@@ -39,6 +39,7 @@ export function TimePicker({
       earliestDay={earliestDay}
       latestDay={latestDay}
       countLabel="free"
+      emptyText="No free times on this day. Choose another day."
       onDayChange={setChosenDay}
       onWeekChange={(day) => {
         setFirstDay(day);

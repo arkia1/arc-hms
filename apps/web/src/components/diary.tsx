@@ -26,6 +26,7 @@ export function Diary<S extends FreeSlot>({
   earliestDay,
   latestDay,
   countLabel,
+  emptyText,
   isCounted = () => true,
   onDayChange,
   onWeekChange,
@@ -40,6 +41,8 @@ export function Diary<S extends FreeSlot>({
   latestDay: string;
   /** For example "free": the tabs show how many counted slots a day has. */
   countLabel: string;
+  /** Shown for a day without slots. */
+  emptyText: string;
   isCounted?: (slot: S) => boolean;
   onDayChange: (day: string) => void;
   onWeekChange: (firstDay: string) => void;
@@ -122,7 +125,7 @@ export function Diary<S extends FreeSlot>({
               Loading times…
             </p>
           ) : daySlots.length === 0 ? (
-            <p className="p-6 text-muted">No {countLabel} times on this day. Choose another day.</p>
+            <p className="p-6 text-muted">{emptyText}</p>
           ) : (
             <ol>
               {[...hours]
