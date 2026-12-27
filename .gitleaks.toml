@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+# The public key of every local Supabase stack. It is the same on every computer.
+[[allowlists]]
+description = "Local Supabase public key"
+regexes = ['''sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH''']
