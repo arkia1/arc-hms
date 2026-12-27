@@ -8,6 +8,7 @@ import { AvailabilityModule } from './availability/availability.module.js';
 import { ClinicModule } from './clinic/clinic.module.js';
 import { ClockModule } from './common/clock.js';
 import { loggingOptions } from './common/logging.js';
+import { rateLimitOptions } from './common/rate-limit.js';
 import { ConfigModule } from './config/config.module.js';
 import type { Env } from './config/env.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
@@ -27,7 +28,7 @@ export class AppModule {
       imports: [
         ConfigModule.forRoot(env),
         LoggerModule.forRoot(loggingOptions(env)),
-        ThrottlerModule.forRoot([{ name: 'default', limit: 300, ttl: 60_000 }]),
+        ThrottlerModule.forRoot(rateLimitOptions(env)),
         DatabaseModule,
         ClockModule,
         AuthModule,

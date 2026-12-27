@@ -25,6 +25,8 @@ interface Options {
 /** The one place that calls our API. In the browser it adds the login token, if there is one. */
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
   const headers: Record<string, string> = {};
+  // Only on the web server; the browser never gets this key.
+  if (process.env.API_SERVER_KEY) headers['X-Web-Server-Key'] = process.env.API_SERVER_KEY;
   const token = await currentToken();
   if (token) headers.Authorization = `Bearer ${token}`;
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';

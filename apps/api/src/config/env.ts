@@ -22,6 +22,9 @@ const schema = z
         .filter(Boolean),
     ),
     WEB_URL: z.url().transform((v) => v.replace(/\/$/, '')),
+    RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(300),
+    /** Shared with the web server only; see common/rate-limit.ts. */
+    WEB_SERVER_KEY: optional.pipe(z.string().min(32).optional()),
     MAIL_TRANSPORT: z.enum(['smtp', 'resend', 'none']).default('none'),
     MAIL_FROM: z.string().default('Clinic <clinic@example.com>'),
     SMTP_HOST: z.string().default('127.0.0.1'),
