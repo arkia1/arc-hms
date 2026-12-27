@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+.next
+coverage
+playwright-report
+test-results
+supabase/.temp
+supabase/config.toml
+next-env.d.ts

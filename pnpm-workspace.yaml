@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+# Dependency install scripts we have reviewed. None of these are needed.
+allowBuilds:
+  '@parcel/watcher': false
+  '@scarf/scarf': false
