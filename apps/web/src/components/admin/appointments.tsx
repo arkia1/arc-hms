@@ -10,7 +10,7 @@ import { useClinic } from '../clinic-context';
 import { ErrorNotice } from '../feedback';
 import { SelectField, TextField } from '../fields';
 import { Pagination } from '../pagination';
-import { Button, Empty, Loading, STATUS_LABEL } from '../ui';
+import { Button, Empty, Loading, PageTitle, STATUS_LABEL } from '../ui';
 import { AppointmentRow } from './appointment-row';
 
 interface Filters {
@@ -47,11 +47,11 @@ export function Appointments() {
 
   return (
     <>
-      <h1 className="mb-6">Appointments</h1>
+      <PageTitle title="Appointments" />
       <form
         onSubmit={apply}
         aria-label="Filter appointments"
-        className="mb-8 grid items-end gap-4 bg-wash p-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr_auto]"
+        className="card mb-6 grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr_auto]"
       >
         <SelectField
           label="Status"
@@ -71,19 +71,23 @@ export function Appointments() {
       ) : !list.data ? (
         <Loading label="Loading appointments" />
       ) : list.data.total === 0 ? (
-        <Empty title="No appointments match">
-          <p>Change the filter, or clear the dates to see older ones.</p>
-        </Empty>
+        <div className="frame">
+          <Empty title="No appointments match">
+            <p>Change the filter, or clear the dates to see older ones.</p>
+          </Empty>
+        </div>
       ) : (
         <>
-          <p className="mb-3 text-muted" role="status">
-            {list.data.total} {list.data.total === 1 ? 'appointment' : 'appointments'}
-          </p>
-          <ul>
-            {list.data.items.map((a) => (
-              <AppointmentRow key={a.id} appointment={a} onChanged={list.reload} />
-            ))}
-          </ul>
+          <div className="frame">
+            <p className="label caps border-b border-line pb-4 text-secondary" role="status">
+              {list.data.total} {list.data.total === 1 ? 'appointment' : 'appointments'}
+            </p>
+            <ul className="divide-y divide-line">
+              {list.data.items.map((a) => (
+                <AppointmentRow key={a.id} appointment={a} onChanged={list.reload} />
+              ))}
+            </ul>
+          </div>
           <Pagination page={list.data} onChange={setPage} />
         </>
       )}

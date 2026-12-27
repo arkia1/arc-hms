@@ -17,7 +17,7 @@ import { useClinic } from './clinic-context';
 import { ErrorNotice } from './feedback';
 import { TextArea } from './fields';
 import { TimePicker } from './time-picker';
-import { Button, ButtonLink, Empty, Loading, Notice } from './ui';
+import { Button, ButtonLink, Empty, Loading, Notice, PageTitle } from './ui';
 
 /** One page, three questions: what for, when, and anything we should know. */
 export function BookingFlow() {
@@ -78,7 +78,7 @@ export function BookingFlow() {
 
   if (booked) {
     return (
-      <div className="max-w-2xl">
+      <div className="frame mx-auto max-w-3xl">
         <h1 ref={doneRef} tabIndex={-1} className="outline-none">
           We received your booking
         </h1>
@@ -101,74 +101,85 @@ export function BookingFlow() {
 
   return (
     <>
-      <h1 className="mb-8">Book a visit</h1>
-      <form {...form} aria-label="Book a visit" className="grid gap-12">
-        <fieldset>
-          <legend className="mb-3 text-[1.45rem] leading-tight font-bold">
-            What is the visit for?
-          </legend>
-          {services.loading && <Loading label="Loading services" />}
-          {services.error ? (
-            <ErrorNotice error={services.error} onRetry={services.reload} />
-          ) : (
-            services.data?.length === 0 && <Empty title="No services can be booked right now" />
-          )}
-          <div className="grid gap-x-8 sm:grid-cols-2">
-            {services.data?.map((s) => (
-              <label
-                key={s.id}
-                className="flex items-start gap-3 border-t border-line px-2 py-3 hover:bg-wash has-checked:bg-lemon-soft"
-              >
-                <input
-                  type="radio"
-                  name="service"
-                  value={s.id}
-                  checked={s.id === serviceId}
-                  onChange={() => setServiceId(s.id)}
-                  className="mt-1 size-5 shrink-0 accent-cobalt"
-                />
-                <span>
-                  <span className="font-bold">{s.name}</span>
-                  {s.description && (
-                    <span className="block text-[0.95rem] text-muted">{s.description}</span>
-                  )}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <section>
-          <h2 className="mb-3">Which time suits you?</h2>
-          {urlSlotGone && (
-            <div className="mb-4">
-              <Notice tone="warning">
-                <p>The time you chose was just booked. Choose another one.</p>
-              </Notice>
+      <PageTitle title="Book a visit" aside={<p className="note">We confirm by email</p>} />
+      <form
+        {...form}
+        aria-label="Book a visit"
+        className="grid items-start gap-10 lg:grid-cols-[2fr_1fr] lg:gap-8"
+      >
+        <div className="grid min-w-0 gap-10">
+          <fieldset className="min-w-0">
+            <legend className="mb-4 flex items-baseline gap-3 text-[1.45rem] leading-tight font-medium text-primary">
+              <Step number={1} /> What is the visit for?
+            </legend>
+            {services.loading && <Loading label="Loading services" />}
+            {services.error ? (
+              <ErrorNotice error={services.error} onRetry={services.reload} />
+            ) : (
+              services.data?.length === 0 && <Empty title="No services can be booked right now" />
+            )}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {services.data?.map((s) => (
+                <label
+                  key={s.id}
+                  className="flex items-start gap-3 rounded-control border border-line bg-card p-4 transition-colors hover:border-primary has-checked:border-primary has-checked:ring-1 has-checked:ring-primary"
+                >
+                  <input
+                    type="radio"
+                    name="service"
+                    value={s.id}
+                    checked={s.id === serviceId}
+                    onChange={() => setServiceId(s.id)}
+                    className="mt-1 size-5 shrink-0"
+                  />
+                  <span>
+                    <span className="text-lg leading-snug font-semibold text-primary">
+                      {s.name}
+                    </span>
+                    {s.description && (
+                      <span className="block text-[0.95rem] text-muted">{s.description}</span>
+                    )}
+                  </span>
+                </label>
+              ))}
             </div>
-          )}
-          <div className="max-w-3xl">
+          </fieldset>
+
+          <section>
+            <h2 className="mb-4 flex items-baseline gap-3">
+              <Step number={2} /> Which time suits you?
+            </h2>
+            {urlSlotGone && (
+              <div className="mb-4">
+                <Notice tone="warning">
+                  <p>The time you chose was just booked. Choose another one.</p>
+                </Notice>
+              </div>
+            )}
             <TimePicker
               key={diaryVersion}
               selectedId={slot?.id}
               initialDay={day}
               onSelect={setPicked}
             />
-          </div>
-        </section>
+          </section>
 
-        <section className="max-w-xl">
-          <h2 className="mb-3">Anything we should know?</h2>
-          <TextArea
-            label="Note for the clinic"
-            optional
-            rows={3}
-            hint={`For example, that you need a room on the ground floor. Please leave out medical details. At most ${NOTE_MAX_LENGTH} characters.`}
-            {...field('note')}
-          />
-        </section>
+          <section>
+            <h2 className="mb-4 flex items-baseline gap-3">
+              <Step number={3} /> Anything we should know?
+            </h2>
+            <TextArea
+              label="Note for the clinic"
+              optional
+              rows={3}
+              hint={`For example, that you need a room on the ground floor. Please leave out medical details. At most ${NOTE_MAX_LENGTH} characters.`}
+              {...field('note')}
+            />
+          </section>
+        </div>
 
-        <section className="grid gap-4 border-t-2 border-ink pt-6" aria-label="Your booking">
+        <section className="card grid gap-4 lg:sticky lg:top-6" aria-label="Your booking">
+          <h2 className="border-b border-line pb-4">Your booking</h2>
           <p className="text-lg" aria-live="polite">
             {service && slot ? (
               <>
@@ -195,11 +206,22 @@ export function BookingFlow() {
             </Notice>
           )}
           {failure !== null && <ErrorNotice error={failure} />}
-          <Button type="submit" busy={submitting && 'Booking…'} className="justify-self-start">
+          <Button type="submit" busy={submitting && 'Booking…'} className="w-full">
             Book this visit
           </Button>
         </section>
       </form>
     </>
+  );
+}
+
+function Step({ number }: { number: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="label grid size-7 shrink-0 place-items-center self-center rounded-control border border-primary bg-card text-primary"
+    >
+      {number}
+    </span>
   );
 }

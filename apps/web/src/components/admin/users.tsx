@@ -9,7 +9,7 @@ import { ErrorNotice, useToast } from '../feedback';
 import { SelectField, TextField } from '../fields';
 import { Pagination } from '../pagination';
 import { RequireRole } from '../require-role';
-import { Button, Empty, Loading } from '../ui';
+import { Button, Empty, Loading, PageTitle } from '../ui';
 
 const ROLE_LABEL: Record<Role, string> = { client: 'Client', staff: 'Staff', admin: 'Admin' };
 const ROLE_TEXT: Record<Role, string> = {
@@ -40,15 +40,16 @@ function UserList({ me }: { me: Profile }) {
 
   return (
     <>
-      <h1 className="mb-2">Users</h1>
-      <p className="mb-6 max-w-2xl text-muted">
-        New colleagues create an account on the website first. Then you give them the staff role
-        here.
-      </p>
+      <PageTitle title="Users">
+        <p>
+          New colleagues create an account on the website first. Then you give them the staff role
+          here.
+        </p>
+      </PageTitle>
       <form
         onSubmit={apply}
         aria-label="Filter users"
-        className="mb-8 grid items-end gap-4 bg-wash p-4 sm:grid-cols-[2fr_1fr_auto]"
+        className="card mb-6 grid items-end gap-4 sm:grid-cols-[2fr_1fr_auto]"
       >
         <TextField
           label="Name or email"
@@ -72,18 +73,22 @@ function UserList({ me }: { me: Profile }) {
       ) : !list.data ? (
         <Loading label="Loading users" />
       ) : list.data.total === 0 ? (
-        <Empty title="No users match" />
+        <div className="frame">
+          <Empty title="No users match" />
+        </div>
       ) : (
         <>
-          <ul>
+          <ul className="frame divide-y divide-line">
             {list.data.items.map((user) => (
               <li
                 key={user.id}
-                className="grid items-end gap-3 border-t border-line py-4 sm:grid-cols-[1fr_12rem]"
+                className="grid items-center gap-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[1fr_12rem]"
               >
                 <div className="min-w-0">
-                  <h2 className="text-xl break-words">{user.fullName || 'No name'}</h2>
-                  <p className="break-all text-muted">{user.email}</p>
+                  <h2 className="text-xl font-semibold break-words">
+                    {user.fullName || 'No name'}
+                  </h2>
+                  <p className="label mt-0.5 break-all text-secondary">{user.email}</p>
                 </div>
                 {user.id === me.id ? (
                   <p>

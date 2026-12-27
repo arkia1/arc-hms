@@ -43,7 +43,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center"
       >
         {toast && (
-          <p key={toast.id} className="rounded-control bg-ink px-5 py-3 font-semibold text-white">
+          <p
+            key={toast.id}
+            className="rounded-control bg-primary px-5 py-3 font-semibold text-white"
+          >
             {toast.message}
           </p>
         )}

@@ -3,10 +3,12 @@ import Link from 'next/link';
 
 export function SiteFooter({ clinic }: { clinic: Clinic }) {
   return (
-    <footer className="mt-auto bg-ink text-white">
-      <div className="page grid gap-6 py-10 sm:grid-cols-[2fr_1fr]">
-        <address className="not-italic">
-          <p className="text-lg font-bold">{clinic.name}</p>
+    <footer className="mt-auto border-t border-line bg-surface">
+      <div className="page grid gap-x-8 gap-y-6 py-8 sm:grid-cols-[1fr_auto]">
+        <address className="label grid gap-1.5 text-secondary not-italic">
+          <p className="font-sans text-lg font-semibold tracking-normal text-primary">
+            {clinic.name}
+          </p>
           {clinic.address && <p>{clinic.address}</p>}
           {clinic.phone && (
             <p>
@@ -26,15 +28,15 @@ export function SiteFooter({ clinic }: { clinic: Clinic }) {
             </p>
           )}
         </address>
-        <nav aria-label="Footer" className="flex flex-col gap-1">
-          <Link className="underline underline-offset-4" href="/book">
+        <nav aria-label="Footer" className="flex flex-col gap-3 sm:items-end">
+          <Link className="label caps text-primary underline underline-offset-4" href="/book">
             Book a visit
           </Link>
-          <Link className="underline underline-offset-4" href="/contact">
+          <Link className="label caps text-primary underline underline-offset-4" href="/contact">
             Ask a question
           </Link>
         </nav>
-        <p className="text-sm sm:col-span-2">
+        <p className="border-t border-line pt-4 text-muted sm:col-span-2">
           In an emergency, call your local emergency number. Do not use this website.
         </p>
       </div>
