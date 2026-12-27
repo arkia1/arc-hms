@@ -22,6 +22,7 @@
     "test:unit": "pnpm build:shared && pnpm --filter @cms/api test:unit",
     "test:integration": "pnpm build:shared && pnpm --filter @cms/api test:integration",
     "test:web": "pnpm build:shared && pnpm --filter @cms/web test",
+    "test:e2e": "pnpm build:shared && pnpm --filter @cms/api build && pnpm --filter @cms/web test:e2e",
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",

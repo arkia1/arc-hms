@@ -9,7 +9,7 @@ export default tseslint.config(
   {
     ignores: [
       '**/dist/**',
-      '**/.next/**',
+      '**/.next*/**',
       '**/coverage/**',
       '**/next-env.d.ts',
       '**/playwright-report/**',

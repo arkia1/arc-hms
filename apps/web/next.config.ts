@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // The browser tests build into their own folder, next to a running dev server.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   // The repository root, so Next.js finds the shared package.
   turbopack: { root: `${import.meta.dirname}/../..` },
   async headers() {
