@@ -1,0 +1,43 @@
+{
+  "name": "arc-hms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clinic Management System (SWE488)",
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm build:shared && pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:api": "pnpm build:shared && pnpm --filter @cms/api dev",
+    "dev:web": "pnpm build:shared && pnpm --filter @cms/web dev",
+    "build:shared": "pnpm --filter @cms/shared build",
+    "build": "pnpm -r build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
+    "test": "pnpm build:shared && pnpm -r test",
+    "test:unit": "pnpm build:shared && pnpm --filter @cms/api test:unit",
+    "test:integration": "pnpm build:shared && pnpm --filter @cms/api test:integration",
+    "test:web": "pnpm build:shared && pnpm --filter @cms/web test",
+    "test:e2e": "pnpm build:shared && pnpm --filter @cms/api build && pnpm --filter @cms/web test:e2e",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:status": "supabase status"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@next/eslint-plugin-next": "^16.5.3",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "supabase": "^3.8.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
