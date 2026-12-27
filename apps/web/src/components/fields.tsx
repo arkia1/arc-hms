@@ -19,12 +19,12 @@ function Wrapper({
 }: FieldProps & { id: string; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block font-semibold">
+      <label htmlFor={id} className="label mb-1.5 block">
         {label}
-        {optional && <span className="font-normal text-muted"> (optional)</span>}
+        {optional && <span className="text-muted"> (optional)</span>}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="mb-1.5 text-[0.95rem] text-muted">
+        <p id={`${id}-hint`} className="mb-1.5 text-[0.95rem] leading-snug text-muted">
           {hint}
         </p>
       )}

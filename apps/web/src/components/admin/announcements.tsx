@@ -16,12 +16,17 @@ import { ConfirmDialog, Dialog } from '../dialog';
 import { ErrorNotice, useToast } from '../feedback';
 import { TextArea, TextField } from '../fields';
 import { Pagination } from '../pagination';
-import { Button, Empty, Loading } from '../ui';
+import { Badge, Button, Empty, Loading, PageTitle } from '../ui';
 
 const LABEL: Record<AnnouncementStatus, string> = {
   draft: 'Draft',
   published: 'Published',
   archived: 'Archived',
+};
+const STATUS_CLASS: Record<AnnouncementStatus, string> = {
+  draft: 'bg-warning-soft text-on-warning-soft',
+  published: 'bg-primary-soft text-on-primary-soft',
+  archived: 'bg-tint text-muted',
 };
 const DONE: Record<AnnouncementStatus, string> = {
   draft: 'Saved as a draft',
@@ -51,10 +56,10 @@ export function Announcements() {
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1>News</h1>
-        <Button onClick={() => setEditing('new')}>Write news</Button>
-      </div>
+      <PageTitle
+        title="News"
+        aside={<Button onClick={() => setEditing('new')}>Write news</Button>}
+      />
       {error !== null && (
         <div className="mb-4">
           <ErrorNotice error={error} />
@@ -65,25 +70,29 @@ export function Announcements() {
       ) : !list.data ? (
         <Loading label="Loading news" />
       ) : list.data.total === 0 ? (
-        <Empty title="No news yet">
-          <p>Tell clients about holidays or changed hours.</p>
-        </Empty>
+        <div className="frame">
+          <Empty title="No news yet">
+            <p>Tell clients about holidays or changed hours.</p>
+          </Empty>
+        </div>
       ) : (
         <>
-          <ul>
+          <ul className="frame divide-y divide-line">
             {list.data.items.map((item) => (
               <li
                 key={item.id}
-                className="grid gap-3 border-t border-line py-4 lg:grid-cols-[1fr_auto] lg:gap-8"
+                className="grid gap-4 py-6 first:pt-0 last:pb-0 lg:grid-cols-[1fr_auto] lg:gap-8"
               >
                 <div>
-                  <h2 className="text-xl break-words">{item.title}</h2>
-                  <p className="mt-1 text-muted">
-                    {LABEL[item.status]}
-                    {item.status !== 'draft' &&
-                      item.publishedAt &&
-                      `, first published on ${formatDate(item.publishedAt, timezone)}`}
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <Badge className={STATUS_CLASS[item.status]}>{LABEL[item.status]}</Badge>
+                    {item.status !== 'draft' && item.publishedAt && (
+                      <span className="label text-secondary">
+                        First published on {formatDate(item.publishedAt, timezone)}
+                      </span>
+                    )}
                   </p>
+                  <h2 className="mt-2 text-xl font-semibold break-words">{item.title}</h2>
                   <p className="mt-1 line-clamp-2 break-words">{item.body}</p>
                 </div>
                 <div className="flex flex-wrap items-start gap-2">

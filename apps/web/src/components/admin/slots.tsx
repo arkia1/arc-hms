@@ -13,7 +13,7 @@ import { Dialog } from '../dialog';
 import { Diary } from '../diary';
 import { ErrorNotice, useToast } from '../feedback';
 import { TextField } from '../fields';
-import { Button } from '../ui';
+import { Button, PageTitle } from '../ui';
 
 const rangeSchema = z
   .object({
@@ -48,9 +48,11 @@ export function Slots() {
 
   return (
     <>
-      <h1 className="mb-6">Time slots</h1>
-      <div className="grid items-start gap-10 lg:grid-cols-[7fr_4fr] lg:gap-14">
-        <div>
+      <PageTitle title="Time slots">
+        <p>Choose a slot to block or delete it.</p>
+      </PageTitle>
+      <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr] lg:gap-8">
+        <div className="min-w-0">
           <Diary
             firstDay={firstDay}
             day={day}
@@ -66,30 +68,29 @@ export function Slots() {
               <button
                 type="button"
                 onClick={() => setOpen({ slot, time })}
-                className={`h-full min-h-12 w-full rounded-control px-2 py-1 text-left leading-tight ${
+                className={`h-full min-h-13 w-full rounded-control border px-2 py-1.5 text-left transition-colors ${
                   slot.booking
-                    ? 'bg-cobalt text-white hover:bg-cobalt-deep'
+                    ? 'border-primary bg-primary text-white hover:bg-secondary'
                     : slot.isBlocked
-                      ? 'border border-dashed border-muted bg-wash text-muted'
-                      : 'bg-lemon-soft hover:bg-lemon'
+                      ? 'border-dashed border-warning bg-warning-soft text-on-warning-soft'
+                      : 'border-primary bg-surface text-primary hover:bg-tint'
                 }`}
               >
-                <span className="block font-bold">{time}</span>
-                <span className="block truncate text-sm">
+                <span className="label block text-[0.85rem]">{time}</span>
+                <span className="block truncate text-[0.9rem] leading-tight">
                   {slot.booking ? slot.booking.clientName : slot.isBlocked ? 'Blocked' : 'Free'}
                 </span>
               </button>
             )}
           >
             {slots.error ? (
-              <div className="p-4">
+              <div className="py-4">
                 <ErrorNotice error={slots.error} onRetry={slots.reload} />
               </div>
             ) : undefined}
           </Diary>
-          <p className="mt-3 text-muted">Choose a slot to block or delete it.</p>
         </div>
-        <div className="grid gap-10">
+        <div className="grid gap-6">
           <GenerateForm
             firstDay={earliestDay}
             onDone={(from) => {
@@ -138,14 +139,14 @@ function GenerateForm({ firstDay, onDone }: { firstDay: string; onDone: (from: s
     },
   });
   return (
-    <section>
+    <section className="card">
       <h2>Fill the diary</h2>
       <p className="mt-1 mb-4 text-muted">
         Creates 30-minute slots inside the opening hours. Slots that exist already stay as they are.
       </p>
       <form {...form} aria-label="Fill the diary" className="grid gap-4">
         {failure !== null && <ErrorNotice error={failure} />}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TextField label="First day" type="date" min={firstDay} {...field('from')} />
           <TextField label="Last day" type="date" min={firstDay} {...field('to')} />
         </div>
@@ -173,12 +174,12 @@ function AddSlotForm({ firstDay, onDone }: { firstDay: string; onDone: (date: st
     },
   });
   return (
-    <section>
+    <section className="card">
       <h2>Add one slot</h2>
       <p className="mt-1 mb-4 text-muted">For example, an extra visit in the evening.</p>
       <form {...form} aria-label="Add one slot" className="grid gap-4">
         {failure !== null && <ErrorNotice error={failure} />}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           <TextField label="Day" type="date" min={firstDay} {...field('date')} />
           <TextField label="Start time" type="time" step={300} {...field('time')} />
         </div>

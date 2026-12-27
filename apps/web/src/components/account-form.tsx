@@ -21,8 +21,8 @@ export function AccountForm({ profile }: { profile: Profile }) {
     },
   });
   return (
-    <div className="grid max-w-md gap-10">
-      <form {...form} aria-label="My details" className="grid gap-5">
+    <div className="grid items-start gap-6 lg:grid-cols-[7fr_5fr] lg:gap-8">
+      <form {...form} aria-label="My details" className="frame grid gap-5">
         {failure !== null && <ErrorNotice error={failure} />}
         <TextField label="Full name" autoComplete="name" {...field('fullName')} />
         <TextField
@@ -33,15 +33,15 @@ export function AccountForm({ profile }: { profile: Profile }) {
           {...field('phone')}
         />
         <p>
-          <span className="block font-semibold">Email address</span>
+          <span className="label mb-1 block">Email address</span>
           <span className="break-words">{profile.email}</span>
         </p>
         <Button type="submit" busy={submitting && 'Saving…'} className="justify-self-start">
           Save details
         </Button>
       </form>
-      <section>
-        <h2 className="mb-3">Password</h2>
+      <section className="card">
+        <h2 className="mb-4">Password</h2>
         <ButtonLink variant="secondary" href="/reset-password">
           Change password
         </ButtonLink>

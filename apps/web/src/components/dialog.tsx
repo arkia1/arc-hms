@@ -31,10 +31,12 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded-lg bg-white p-6 text-ink"
+      className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded-control border border-primary bg-card p-5 text-ink sm:p-8"
     >
-      <h2 id={titleId}>{title}</h2>
-      <div className="mt-3">{children}</div>
+      <h2 id={titleId} className="border-b border-line pb-4">
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
     </dialog>
   );
 }

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useAuth } from './auth-context';
 import { useClinic } from './clinic-context';
+import { Logo } from './logo';
 import { Button, ButtonLink } from './ui';
 
 const LINKS = [
@@ -22,6 +23,10 @@ export function SiteHeader() {
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
 
+  const linkClass =
+    'label caps rounded-control py-3 underline-offset-8 hover:text-primary hover:underline ' +
+    'aria-[current=page]:text-primary aria-[current=page]:underline';
+
   const role = auth.status === 'in' ? auth.profile.role : null;
   const personal =
     role === 'client'
@@ -33,15 +38,21 @@ export function SiteHeader() {
         ? [{ href: '/admin', label: 'Staff area' }]
         : [];
 
+  const canBook = role !== 'staff' && role !== 'admin';
+
   async function logOut() {
     await auth.signOut();
     router.push('/');
   }
 
   return (
-    <header className="border-b border-line">
-      <div className="page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-cobalt">
+    <header className="border-b border-line bg-surface">
+      <div className="page flex flex-wrap items-center justify-between gap-x-3 py-3">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2.5 text-lg leading-tight font-semibold text-primary"
+        >
+          <Logo />
           {clinic.name}
         </Link>
         <Button
@@ -57,29 +68,33 @@ export function SiteHeader() {
         <nav
           id="site-menu"
           aria-label="Main"
-          className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-1 pt-2 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-1 lg:pt-0`}
+          className={`${open ? 'flex' : 'hidden'} mt-3 w-full flex-col border-t border-line pt-2 lg:mt-0 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6 lg:border-t-0 lg:pt-0`}
         >
           {[...LINKS, ...personal].map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               aria-current={pathname.startsWith(href) ? 'page' : undefined}
-              className="rounded-control px-3 py-2 font-semibold hover:bg-wash aria-[current=page]:bg-lemon-soft"
+              className={linkClass}
             >
               {label}
             </Link>
           ))}
           {role ? (
-            <Button small variant="quiet" className="self-start" onClick={() => void logOut()}>
+            <button
+              type="button"
+              className={`${linkClass} self-start lg:self-auto`}
+              onClick={() => void logOut()}
+            >
               Log out
-            </Button>
+            </button>
           ) : (
-            <Link href="/login" className="rounded-control px-3 py-2 font-semibold hover:bg-wash">
+            <Link href="/login" className={linkClass}>
               Log in
             </Link>
           )}
-          {role !== 'staff' && role !== 'admin' && (
-            <ButtonLink small href="/book" className="mt-2 lg:mt-0 lg:ml-2">
+          {canBook && (
+            <ButtonLink href="/book" className="my-2 lg:my-0">
               Book a visit
             </ButtonLink>
           )}

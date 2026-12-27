@@ -32,27 +32,31 @@ export function MyAppointments() {
   if (!list.data) return <Loading label="Loading your appointments" />;
   if (list.data.total === 0) {
     return (
-      <Empty title="You have no appointments yet">
-        <ButtonLink href="/book" className="mt-3">
-          Book a visit
-        </ButtonLink>
-      </Empty>
+      <div className="frame">
+        <Empty title="You have no appointments yet">
+          <ButtonLink href="/book" className="mt-3">
+            Book a visit
+          </ButtonLink>
+        </Empty>
+      </div>
     );
   }
 
   return (
     <>
-      <ul>
+      <ul className="frame divide-y divide-line">
         {list.data.items.map((a) => {
           const active = a.status === 'pending' || a.status === 'confirmed';
           return (
             <li
               key={a.id}
-              className="flex flex-col gap-3 border-t border-line py-5 sm:flex-row sm:items-start sm:justify-between"
+              className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
             >
               <div>
-                <h2 className="text-xl">{formatDayTime(a.startsAt, clinic.timezone)}</h2>
-                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h2 className="text-xl font-semibold">
+                  {formatDayTime(a.startsAt, clinic.timezone)}
+                </h2>
+                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg">
                   {a.service.name} <StatusBadge status={a.status} />
                 </p>
                 {a.note && <p className="mt-2 break-words text-muted">Your note: {a.note}</p>}

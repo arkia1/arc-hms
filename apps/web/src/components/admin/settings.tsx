@@ -18,7 +18,7 @@ import { Dialog } from '../dialog';
 import { ErrorNotice, useToast } from '../feedback';
 import { TextArea, TextField } from '../fields';
 import { RequireRole } from '../require-role';
-import { Button, Empty, Loading } from '../ui';
+import { Button, Empty, Loading, PageTitle } from '../ui';
 
 export function Settings() {
   return <RequireRole roles={['admin']}>{() => <SettingsForms />}</RequireRole>;
@@ -30,15 +30,15 @@ function SettingsForms() {
   if (!clinic.data) return <Loading />;
   return (
     <>
-      <h1 className="mb-8">Settings</h1>
-      <div className="grid gap-14 lg:grid-cols-2">
-        <ClinicForm clinic={clinic.data} />
-        <div className="grid content-start gap-14">
+      <PageTitle title="Settings" />
+      <div className="grid items-start gap-6 lg:grid-cols-[7fr_5fr] lg:gap-8">
+        <div className="grid min-w-0 gap-6">
+          <ClinicForm clinic={clinic.data} />
+          <ServicesSection />
+        </div>
+        <div className="grid min-w-0 gap-6">
           <HoursForm initial={clinic.data.openingHours} />
           <RulesForm clinic={clinic.data} />
-        </div>
-        <div className="lg:col-span-2">
-          <ServicesSection />
         </div>
       </div>
     </>
@@ -71,8 +71,8 @@ function ClinicForm({ clinic }: { clinic: Clinic }) {
     onSubmit: (values) => save('/clinic', 'PATCH', values, 'Clinic information saved'),
   });
   return (
-    <section>
-      <h2 className="mb-4">Clinic information</h2>
+    <section className="frame">
+      <h2 className="mb-5 border-b border-line pb-4">Clinic information</h2>
       <form {...form} aria-label="Clinic information" className="grid gap-5">
         {failure !== null && <ErrorNotice error={failure} />}
         <TextField label="Name" {...field('name')} />
@@ -103,8 +103,8 @@ function RulesForm({ clinic }: { clinic: Clinic }) {
   });
   const number = { inputMode: 'numeric', className: 'max-w-28' } as const;
   return (
-    <section>
-      <h2 className="mb-4">Booking rules</h2>
+    <section className="card">
+      <h2 className="mb-5 border-b border-line pb-4">Booking rules</h2>
       <form {...form} aria-label="Booking rules" className="grid gap-5">
         {failure !== null && <ErrorNotice error={failure} />}
         <TextField
@@ -167,7 +167,7 @@ function HoursForm({ initial }: { initial: OpeningHours[] }) {
   }
 
   return (
-    <section>
+    <section className="card">
       <h2 className="mb-1">Opening hours</h2>
       <p className="mb-4 text-muted">Used for new slots. Slots that exist already do not change.</p>
       <form onSubmit={submit} aria-label="Opening hours" noValidate>
@@ -183,7 +183,7 @@ function HoursForm({ initial }: { initial: OpeningHours[] }) {
           return (
             <fieldset
               key={weekday}
-              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 border-t border-line py-2 sm:grid-cols-[7rem_auto_1fr]"
+              className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 border-t border-line py-2 sm:grid-cols-[6.5rem_auto_1fr] lg:grid-cols-[1fr_auto] xl:grid-cols-[5.5rem_auto_1fr] xl:gap-x-2"
             >
               <legend className="sr-only">{name}</legend>
               <span aria-hidden="true" className="font-semibold">
@@ -192,7 +192,7 @@ function HoursForm({ initial }: { initial: OpeningHours[] }) {
               <label className="flex min-h-10 items-center gap-2">
                 <input
                   type="checkbox"
-                  className="size-5 accent-cobalt"
+                  className="size-5"
                   checked={!day.isClosed}
                   onChange={(e) =>
                     change(
@@ -210,10 +210,10 @@ function HoursForm({ initial }: { initial: OpeningHours[] }) {
                 Open
               </label>
               {!day.isClosed && (
-                <span className="col-span-2 flex items-center gap-2 sm:col-span-1">
+                <span className="col-span-2 flex min-w-0 items-center gap-2 sm:col-span-1 lg:col-span-2 xl:col-span-1">
                   <input
                     type="time"
-                    className="control"
+                    className="control min-w-0 px-2"
                     aria-label={`${name} opens at`}
                     aria-invalid={wrongDay === weekday}
                     value={day.opensAt ?? ''}
@@ -222,7 +222,7 @@ function HoursForm({ initial }: { initial: OpeningHours[] }) {
                   to
                   <input
                     type="time"
-                    className="control"
+                    className="control min-w-0 px-2"
                     aria-label={`${name} closes at`}
                     aria-invalid={wrongDay === weekday}
                     value={day.closesAt ?? ''}
@@ -238,7 +238,7 @@ function HoursForm({ initial }: { initial: OpeningHours[] }) {
             </fieldset>
           );
         })}
-        <Button type="submit" busy={busy && 'Saving…'} className="mt-4">
+        <Button type="submit" busy={busy && 'Saving…'} className="mt-5">
           Save hours
         </Button>
       </form>
@@ -264,8 +264,8 @@ function ServicesSection() {
   }
 
   return (
-    <section>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <section className="card">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <h2>Services</h2>
         <Button small onClick={() => setEditing('new')}>
           Add service
@@ -281,12 +281,9 @@ function ServicesSection() {
           <p>Clients can book as soon as there is one.</p>
         </Empty>
       ) : (
-        <ul>
+        <ul className="divide-y divide-line">
           {services.data.map((s) => (
-            <li
-              key={s.id}
-              className="grid gap-3 border-t border-line py-4 lg:grid-cols-[1fr_auto] lg:gap-8"
-            >
+            <li key={s.id} className="grid gap-3 py-4 last:pb-0 sm:grid-cols-[1fr_auto] sm:gap-6">
               <div>
                 <h3 className="break-words">
                   {s.name}

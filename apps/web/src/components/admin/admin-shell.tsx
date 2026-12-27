@@ -6,8 +6,9 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useAuth } from '../auth-context';
 import { useClinic } from '../clinic-context';
+import { Logo } from '../logo';
 import { RequireRole } from '../require-role';
-import { Button } from '../ui';
+import { Badge, ButtonLink } from '../ui';
 
 const LINKS = [
   { href: '/admin', label: 'Today', adminOnly: false },
@@ -26,7 +27,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <>
       <AdminHeader profile={profile} />
-      <main id="main" className="page flex-1 py-8 sm:py-10">
+      <main id="main" className="page page-space flex-1">
         <RequireRole roles={['staff', 'admin']}>{() => children}</RequireRole>
       </main>
     </>
@@ -45,31 +46,38 @@ function AdminHeader({ profile }: { profile: Profile | null }) {
   }
 
   return (
-    <header className="bg-ink text-white">
-      <div className="page flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-4 pb-1">
-        <Link href="/" className="text-lg font-extrabold focus-visible:outline-lemon">
-          {clinic.name}
-        </Link>
+    <header className="border-b border-line bg-card">
+      <div className="page flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-3">
+        <div className="flex flex-wrap items-center gap-x-4">
+          <Link
+            href="/"
+            className="flex min-h-11 items-center gap-2.5 text-lg leading-tight font-semibold text-primary"
+          >
+            <Logo />
+            {clinic.name}
+          </Link>
+          <Badge>Staff area</Badge>
+        </div>
         {profile && (
-          <div className="flex flex-wrap items-center gap-x-4">
-            <Link
-              href="/account"
-              className="underline underline-offset-4 focus-visible:outline-lemon"
-            >
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/account" className="label py-3 text-primary underline underline-offset-4">
               {profile.fullName || profile.email}
             </Link>
-            <Button
-              small
-              className="border-transparent! bg-transparent! hover:underline focus-visible:outline-lemon!"
+            <button
+              type="button"
+              className="label caps py-3 underline-offset-8 hover:text-primary hover:underline"
               onClick={() => void logOut()}
             >
               Log out
-            </Button>
+            </button>
+            <ButtonLink small variant="secondary" href="/">
+              Public site
+            </ButtonLink>
           </div>
         )}
       </div>
       {profile && (
-        <nav aria-label="Staff area" className="page flex flex-wrap gap-x-1">
+        <nav aria-label="Staff area" className="page flex flex-wrap gap-x-6 pt-1 pb-1.5">
           {LINKS.filter((l) => !l.adminOnly || profile.role === 'admin').map(({ href, label }) => {
             const current = href === '/admin' ? pathname === href : pathname.startsWith(href);
             return (
@@ -77,7 +85,7 @@ function AdminHeader({ profile }: { profile: Profile | null }) {
                 key={href}
                 href={href}
                 aria-current={current ? 'page' : undefined}
-                className="border-b-4 border-transparent px-3 py-2 font-semibold hover:border-white/50 focus-visible:outline-lemon aria-[current=page]:border-lemon"
+                className="label caps py-3 underline-offset-8 hover:text-primary hover:underline aria-[current=page]:text-primary aria-[current=page]:underline aria-[current=page]:decoration-2"
               >
                 {label}
               </Link>

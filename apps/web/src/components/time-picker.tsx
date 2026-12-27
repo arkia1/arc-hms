@@ -51,10 +51,10 @@ export function TimePicker({
           aria-pressed={slot.id === selectedId}
           aria-label={`${time}, ${describeDay(dayOf(slot.startsAt, timezone))}`}
           onClick={() => onSelect(slot, dayOf(slot.startsAt, timezone))}
-          className={`h-full min-h-10 w-full rounded-control text-lg font-bold ${
+          className={`label min-h-11 w-full rounded-control border border-primary text-[0.85rem] transition-colors ${
             slot.id === selectedId
-              ? 'bg-cobalt text-white'
-              : 'bg-lemon-soft hover:bg-lemon active:bg-lemon'
+              ? 'bg-primary text-white'
+              : 'bg-surface text-primary hover:bg-primary hover:text-white'
           }`}
         >
           {time}
@@ -62,7 +62,7 @@ export function TimePicker({
       )}
     >
       {free.error ? (
-        <div className="p-4">
+        <div className="py-4">
           <ErrorNotice error={free.error} onRetry={free.reload} />
         </div>
       ) : undefined}

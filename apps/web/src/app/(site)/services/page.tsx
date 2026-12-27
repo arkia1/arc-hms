@@ -10,10 +10,10 @@ export default async function ServicesPage() {
   const [services, clinic] = await Promise.all([load<ClinicService[]>('/services'), loadClinic()]);
   return (
     <>
-      <PageTitle title="Services and opening hours">
+      <PageTitle band title="Services and opening hours">
         <p>Not sure which one you need? Book a general check-up, or ask us first.</p>
       </PageTitle>
-      <div className="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-14">
+      <div className="grid items-start gap-8 lg:grid-cols-[2fr_1fr]">
         <section aria-label="Services">
           {!services && (
             <Notice tone="danger">
@@ -21,32 +21,30 @@ export default async function ServicesPage() {
             </Notice>
           )}
           {services?.length === 0 && <Empty title="No services are listed yet" />}
-          <ul>
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6">
             {services?.map((service) => (
-              <li
-                key={service.id}
-                className="flex flex-col gap-3 border-t border-line py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
-              >
-                <div>
-                  <h2>{service.name}</h2>
-                  {service.description && <p className="mt-1 text-muted">{service.description}</p>}
+              <li key={service.id} className="card flex flex-col">
+                <h2>{service.name}</h2>
+                {service.description && <p className="mt-2 text-pretty">{service.description}</p>}
+                <div className="mt-auto pt-5">
+                  <div className="border-t border-line pt-4">
+                    <ButtonLink
+                      small
+                      variant="secondary"
+                      href={`/book?service=${service.id}`}
+                      aria-label={`Book ${service.name}`}
+                    >
+                      Book
+                    </ButtonLink>
+                  </div>
                 </div>
-                <ButtonLink
-                  small
-                  variant="secondary"
-                  className="shrink-0 self-start"
-                  href={`/book?service=${service.id}`}
-                  aria-label={`Book ${service.name}`}
-                >
-                  Book
-                </ButtonLink>
               </li>
             ))}
           </ul>
         </section>
         {clinic && clinic.openingHours.length > 0 && (
-          <section>
-            <h2 className="mb-3">Opening hours</h2>
+          <section className="card">
+            <h2 className="mb-4">Opening hours</h2>
             <OpeningHoursTable />
           </section>
         )}

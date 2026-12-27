@@ -32,9 +32,9 @@ export default async function AnnouncementPage({ params }: Props) {
   const [item, clinic] = await Promise.all([loadItem((await params).id), loadClinic()]);
   if (!item) notFound();
   return (
-    <article className="max-w-2xl">
-      <h1>{item.title}</h1>
-      <p className="mt-3 text-muted">
+    <article className="frame mx-auto max-w-3xl">
+      <h1 className="break-words">{item.title}</h1>
+      <p className="label caps mt-3 border-b border-line pb-5 text-secondary">
         {formatDate(item.publishedAt!, (clinic ?? FALLBACK_CLINIC).timezone)}
       </p>
       <p className="mt-6 text-lg break-words whitespace-pre-line">{item.body}</p>
