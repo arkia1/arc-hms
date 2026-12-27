@@ -5,16 +5,17 @@ import type { ComponentProps, ReactNode } from 'react';
 type Variant = 'primary' | 'secondary' | 'danger' | 'quiet';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-cobalt text-white border-cobalt hover:bg-cobalt-deep',
-  secondary: 'bg-white text-cobalt border-cobalt hover:bg-wash',
-  danger: 'bg-danger text-white border-danger hover:brightness-90',
-  quiet: 'bg-transparent text-cobalt border-transparent underline underline-offset-4 hover:bg-wash',
+  primary: 'bg-primary text-white border-primary hover:bg-secondary hover:border-secondary',
+  secondary: 'bg-card text-primary border-primary hover:bg-tint',
+  danger: 'bg-card text-danger border-danger hover:bg-danger-soft',
+  quiet:
+    'bg-transparent text-primary border-transparent underline underline-offset-4 hover:bg-tint',
 };
 
 const buttonClass = (variant: Variant, small: boolean, className = '') =>
-  `inline-flex items-center justify-center rounded-control border font-semibold text-center ` +
-  `disabled:opacity-55 disabled:cursor-not-allowed ` +
-  `${small ? 'min-h-10 px-3 py-1.5 text-[0.95rem]' : 'min-h-12 px-5 py-2.5'} ${VARIANTS[variant]} ${className}`;
+  `label caps inline-flex items-center justify-center rounded-control border font-semibold ` +
+  `text-center transition-colors disabled:opacity-55 disabled:cursor-not-allowed ` +
+  `${small ? 'min-h-10 px-3.5 py-1.5' : 'min-h-11 px-6 py-2 text-[0.8rem]'} ${VARIANTS[variant]} ${className}`;
 
 type ButtonProps = ComponentProps<'button'> & {
   variant?: Variant;
@@ -55,10 +56,10 @@ export function ButtonLink({
 }
 
 const TONES = {
-  info: 'bg-wash border-cobalt',
-  good: 'bg-good-soft border-good',
-  warning: 'bg-lemon-soft border-lemon',
-  danger: 'bg-danger-soft border-danger',
+  info: 'bg-tint border-line text-ink',
+  good: 'bg-primary-soft border-primary text-on-primary-soft',
+  warning: 'bg-warning-soft border-warning text-on-warning-soft',
+  danger: 'bg-danger-soft border-danger text-on-danger-soft',
 };
 
 /** A message in the page. Errors are read out by screen readers at once. */
@@ -74,9 +75,9 @@ export function Notice({
   return (
     <div
       role={tone === 'danger' ? 'alert' : 'status'}
-      className={`border-l-4 px-4 py-3 ${TONES[tone]}`}
+      className={`rounded-control border px-4 py-3 ${TONES[tone]}`}
     >
-      {title && <p className="font-bold">{title}</p>}
+      {title && <p className="text-lg font-semibold">{title}</p>}
       {children}
     </div>
   );
@@ -84,7 +85,7 @@ export function Notice({
 
 export function Loading({ label = 'Loading' }: { label?: string }) {
   return (
-    <p role="status" className="py-8 text-muted">
+    <p role="status" className="label py-8 text-muted">
       {label}…
     </p>
   );
@@ -92,18 +93,39 @@ export function Loading({ label = 'Loading' }: { label?: string }) {
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="border-y border-line py-8">
-      <p className="text-lg font-bold">{title}</p>
+    <div className="py-6">
+      <p className="text-lg font-semibold text-primary">{title}</p>
       {children && <div className="mt-1 text-muted">{children}</div>}
     </div>
   );
 }
 
-export function PageTitle({ title, children }: { title: string; children?: ReactNode }) {
+/**
+ * The top of a page. `band` puts it on a strip of its own, for the public pages with linen
+ * underneath. `aside` stands on the right, for example a button.
+ */
+export function PageTitle({
+  title,
+  children,
+  aside,
+  band = false,
+}: {
+  title: string;
+  children?: ReactNode;
+  aside?: ReactNode;
+  band?: boolean;
+}) {
   return (
-    <div className="mb-8 max-w-2xl">
-      <h1>{title}</h1>
-      {children && <div className="mt-3 text-lg text-muted">{children}</div>}
+    <div
+      className={`mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 ${
+        band ? 'band band-ruled band-first pb-8 sm:mb-12 sm:pb-12' : 'border-b border-line pb-6'
+      }`}
+    >
+      <div className="max-w-2xl">
+        <h1 className={band ? 'display' : undefined}>{title}</h1>
+        {children && <div className="mt-3 text-lg text-pretty">{children}</div>}
+      </div>
+      {aside}
     </div>
   );
 }
@@ -118,20 +140,22 @@ export const STATUS_LABEL: Record<AppointmentStatus, string> = {
 };
 
 const STATUS_CLASS: Record<AppointmentStatus, string> = {
-  pending: 'bg-lemon-soft text-ink',
-  confirmed: 'bg-good-soft text-good',
-  rejected: 'bg-danger-soft text-danger',
-  cancelled: 'bg-wash text-muted',
-  completed: 'bg-wash text-cobalt',
-  no_show: 'bg-wash text-muted',
+  pending: 'bg-warning-soft text-on-warning-soft',
+  confirmed: 'bg-primary-soft text-on-primary-soft',
+  rejected: 'bg-danger-soft text-on-danger-soft',
+  cancelled: 'bg-tint text-muted',
+  completed: 'bg-tint text-primary',
+  no_show: 'bg-tint text-muted',
 };
 
-export function StatusBadge({ status }: { status: AppointmentStatus }) {
+export function Badge({ className = 'bg-tint text-ink', children }: ComponentProps<'span'>) {
   return (
-    <span
-      className={`inline-block rounded-control px-2 py-0.5 text-sm font-semibold whitespace-nowrap ${STATUS_CLASS[status]}`}
-    >
-      {STATUS_LABEL[status]}
+    <span className={`label caps inline-block rounded-control px-2 py-1 ${className}`}>
+      {children}
     </span>
   );
+}
+
+export function StatusBadge({ status }: { status: AppointmentStatus }) {
+  return <Badge className={STATUS_CLASS[status]}>{STATUS_LABEL[status]}</Badge>;
 }

@@ -11,7 +11,7 @@ import { Dialog } from '../dialog';
 import { ErrorNotice, useToast } from '../feedback';
 import { TextArea } from '../fields';
 import { Pagination } from '../pagination';
-import { Button, Empty, Loading } from '../ui';
+import { Badge, Button, Empty, Loading, PageTitle } from '../ui';
 
 const FILTERS: { value: InquiryStatus | ''; label: string }[] = [
   { value: 'open', label: 'Open' },
@@ -29,21 +29,25 @@ export function Inquiries() {
 
   return (
     <>
-      <h1 className="mb-6">Questions</h1>
+      <PageTitle title="Questions" />
       <div role="group" aria-label="Show" className="mb-6 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
-          <Button
+          <button
             key={f.label}
-            small
-            variant={status === f.value ? 'primary' : 'secondary'}
+            type="button"
             aria-pressed={status === f.value}
+            className={`label min-h-10 rounded-full border px-4 transition-colors ${
+              status === f.value
+                ? 'border-primary bg-primary text-white'
+                : 'border-line bg-card hover:border-primary'
+            }`}
             onClick={() => {
               setStatus(f.value);
               setPage(1);
             }}
           >
             {f.label}
-          </Button>
+          </button>
         ))}
       </div>
       {list.error ? (
@@ -51,29 +55,42 @@ export function Inquiries() {
       ) : !list.data ? (
         <Loading label="Loading questions" />
       ) : list.data.total === 0 ? (
-        <Empty title={status === 'open' ? 'All questions are answered' : 'No questions here'} />
+        <div className="frame">
+          <Empty title={status === 'open' ? 'All questions are answered' : 'No questions here'} />
+        </div>
       ) : (
         <>
-          <ul className="max-w-3xl">
+          <ul className="frame divide-y divide-line">
             {list.data.items.map((q) => (
-              <li key={q.id} className="border-t border-line py-5">
-                <h2 className="text-xl break-words">{q.name}</h2>
-                <p className="text-muted">
+              <li key={q.id} className="py-6 first:pt-0 last:pb-0">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h2 className="text-xl font-semibold break-words">{q.name}</h2>
+                  <Badge
+                    className={
+                      q.reply
+                        ? 'bg-primary-soft text-on-primary-soft'
+                        : 'bg-warning-soft text-on-warning-soft'
+                    }
+                  >
+                    {q.reply ? 'Answered' : 'Open'}
+                  </Badge>
+                </div>
+                <p className="label mt-1 text-secondary">
                   {formatDayTime(q.createdAt, timezone)}, reference {q.reference},{' '}
-                  <a className="link break-all" href={`mailto:${q.email}`}>
+                  <a className="link wrap-anywhere" href={`mailto:${q.email}`}>
                     {q.email}
                   </a>
                 </p>
-                <p className="mt-2 break-words whitespace-pre-line">{q.message}</p>
+                <p className="mt-3 max-w-prose break-words whitespace-pre-line">{q.message}</p>
                 {q.reply ? (
-                  <div className="mt-3 border-l-4 border-cobalt bg-wash px-4 py-3">
-                    <p className="font-bold">Our answer</p>
+                  <div className="mt-4 rounded-control border border-line bg-linen px-4 py-3">
+                    <p className="label caps mb-1 text-secondary">Our answer</p>
                     <p className="break-words whitespace-pre-line">{q.reply}</p>
                   </div>
                 ) : (
                   <Button
                     small
-                    className="mt-3"
+                    className="mt-4"
                     aria-label={`Answer the question from ${q.name}`}
                     onClick={() => setAnswering(q)}
                   >
@@ -120,7 +137,7 @@ function ReplyDialog({
   });
   return (
     <Dialog title={`Answer ${inquiry.name}`} onClose={onClose}>
-      <p className="mb-4 max-h-40 overflow-y-auto break-words whitespace-pre-line text-muted">
+      <p className="mb-4 max-h-40 overflow-y-auto rounded-control border border-line bg-linen px-4 py-3 break-words whitespace-pre-line">
         {inquiry.message}
       </p>
       <form {...form} className="grid gap-5">

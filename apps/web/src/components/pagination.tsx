@@ -20,7 +20,7 @@ export function Pagination({
       >
         Previous
       </Button>
-      <span>
+      <span className="label">
         Page {page.page} of {pages}
       </span>
       <Button

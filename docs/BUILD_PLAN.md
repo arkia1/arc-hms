@@ -13,7 +13,7 @@ Status: approved on 27 December 2026. Build in progress.
 | Login              | Supabase Auth (the open-source service) running on Railway, using the same database |
 | Email              | Demo mode: no domain yet (see section 7)                                            |
 | `lockedin project` | Stopped on Railway just before this project is deployed, restarted when you ask     |
-| Repository         | `arkia1/arc-hms` (private)                                                          |
+| Repository         | `arkia1/arc-hms` (public)                                                           |
 | Demo clinic        | General / family clinic                                                             |
 | Scope              | All of FR-C01–C10 and FR-A01–A09. Nothing from "Future Enhancements".               |
 

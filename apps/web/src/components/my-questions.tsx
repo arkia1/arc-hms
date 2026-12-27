@@ -18,18 +18,18 @@ export function MyQuestions() {
   if (questions.error) return <ErrorNotice error={questions.error} onRetry={questions.reload} />;
   if (!questions.data?.items.length) return null;
   return (
-    <section>
-      <h2 className="mb-2">Your questions</h2>
+    <section className="card">
+      <h2 className="mb-4">Your questions</h2>
       <ul>
         {questions.data.items.map((q) => (
           <li key={q.id} className="border-t border-line py-4">
-            <p className="text-muted">
+            <p className="label text-secondary">
               {formatDate(q.createdAt, timezone)}, reference {q.reference}
             </p>
             <p className="mt-1 break-words whitespace-pre-line">{q.message}</p>
             {q.reply ? (
-              <div className="mt-3 border-l-4 border-cobalt bg-wash px-4 py-3">
-                <p className="font-bold">Our answer</p>
+              <div className="mt-3 rounded-control border border-line bg-linen px-4 py-3">
+                <p className="label caps mb-1 text-secondary">Our answer</p>
                 <p className="break-words whitespace-pre-line">{q.reply}</p>
               </div>
             ) : (

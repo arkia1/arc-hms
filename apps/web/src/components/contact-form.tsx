@@ -49,7 +49,7 @@ export function ContactForm() {
   }
 
   return (
-    <form {...form} aria-label="Ask a question" className="grid max-w-xl gap-5">
+    <form {...form} aria-label="Ask a question" className="grid gap-5">
       {failure !== null && <ErrorNotice error={failure} />}
       <TextField label="Your name" autoComplete="name" {...field('name')} />
       <TextField label="Email address" type="email" autoComplete="email" {...field('email')} />

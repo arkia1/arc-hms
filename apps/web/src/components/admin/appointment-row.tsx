@@ -92,37 +92,41 @@ export function AppointmentRow({
   );
 
   return (
-    <li className="grid gap-3 border-t border-line py-4 lg:grid-cols-[1fr_auto] lg:gap-8">
-      <div>
-        <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          {timeOnly ? formatTime(a.startsAt, timezone) : when} <StatusBadge status={a.status} />
-        </h3>
-        <p className="mt-1 break-words">
-          <strong>{who}</strong>, {a.service.name}
-        </p>
-        {a.note && <p className="mt-1 break-words text-muted">Note: {a.note}</p>}
-        {a.statusReason && <p className="mt-1 break-words text-muted">Reason: {a.statusReason}</p>}
-      </div>
-      <div className="flex flex-wrap items-start gap-2">
-        {a.status === 'pending' && action('confirmed', 'Confirm')}
-        {a.status === 'pending' && ask('rejected', 'Reject')}
-        {a.status === 'confirmed' && started && action('completed', 'Completed')}
-        {a.status === 'confirmed' && started && action('no_show', 'Did not attend', 'secondary')}
-        {a.status === 'confirmed' && !started && ask('cancelled', 'Cancel')}
-        <Button
-          small
-          variant="quiet"
-          aria-label={`Details: ${who}, ${when}`}
-          onClick={() => setDetails(true)}
-        >
-          Details
-        </Button>
-      </div>
-      {error !== null && (
-        <div className="lg:col-span-2">
-          <ErrorNotice error={error} onRetry={onChanged} />
+    <li className="@container py-5">
+      <div className="grid gap-3 @2xl:grid-cols-[1fr_auto] @2xl:items-center @2xl:gap-8">
+        <div>
+          <h3 className="label flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.85rem]">
+            {timeOnly ? formatTime(a.startsAt, timezone) : when} <StatusBadge status={a.status} />
+          </h3>
+          <p className="mt-2 text-lg leading-snug break-words">
+            <strong className="font-semibold text-primary">{who}</strong>, {a.service.name}
+          </p>
+          {a.note && <p className="mt-1 break-words text-muted">Note: {a.note}</p>}
+          {a.statusReason && (
+            <p className="mt-1 break-words text-muted">Reason: {a.statusReason}</p>
+          )}
         </div>
-      )}
+        <div className="flex flex-wrap items-start gap-2">
+          {a.status === 'pending' && action('confirmed', 'Confirm')}
+          {a.status === 'pending' && ask('rejected', 'Reject')}
+          {a.status === 'confirmed' && started && action('completed', 'Completed')}
+          {a.status === 'confirmed' && started && action('no_show', 'Did not attend', 'secondary')}
+          {a.status === 'confirmed' && !started && ask('cancelled', 'Cancel')}
+          <Button
+            small
+            variant="quiet"
+            aria-label={`Details: ${who}, ${when}`}
+            onClick={() => setDetails(true)}
+          >
+            Details
+          </Button>
+        </div>
+        {error !== null && (
+          <div className="@2xl:col-span-2">
+            <ErrorNotice error={error} onRetry={onChanged} />
+          </div>
+        )}
+      </div>
       {asking && (
         <ReasonDialog
           status={asking}
@@ -188,24 +192,24 @@ function DetailsDialog({ id, onClose }: { id: string; onClose: () => void }) {
       {error ? <ErrorNotice error={error} onRetry={reload} /> : !a && <Loading />}
       {a && (
         <>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 break-words">
-            <dt className="text-muted">Client</dt>
+          <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-2 break-words">
+            <dt className="label caps text-secondary">Client</dt>
             <dd>{a.client?.fullName}</dd>
-            <dt className="text-muted">Email</dt>
+            <dt className="label caps text-secondary">Email</dt>
             <dd>
               <a className="link break-all" href={`mailto:${a.client?.email}`}>
                 {a.client?.email}
               </a>
             </dd>
-            <dt className="text-muted">Phone</dt>
+            <dt className="label caps text-secondary">Phone</dt>
             <dd>{a.client?.phone || 'Not given'}</dd>
-            <dt className="text-muted">Service</dt>
+            <dt className="label caps text-secondary">Service</dt>
             <dd>{a.service.name}</dd>
-            <dt className="text-muted">Time</dt>
+            <dt className="label caps text-secondary">Time</dt>
             <dd>{formatDayTime(a.startsAt, timezone)}</dd>
             {a.note && (
               <>
-                <dt className="text-muted">Note</dt>
+                <dt className="label caps text-secondary">Note</dt>
                 <dd>{a.note}</dd>
               </>
             )}

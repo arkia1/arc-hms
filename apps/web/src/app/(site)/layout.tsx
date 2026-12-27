@@ -9,15 +9,15 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   return (
     <>
       <SiteHeader />
-      <main id="main" className="page flex-1 py-10 sm:py-14">
+      <main id="main" className="flex-1 bg-linen">
         {!clinic && (
-          <div className="mb-8">
+          <div className="page py-4">
             <Notice tone="warning" title="Some information is missing">
               <p>We could not reach the clinic system. Reload the page in a minute.</p>
             </Notice>
           </div>
         )}
-        {children}
+        <div className="page page-space">{children}</div>
       </main>
       <SiteFooter clinic={clinic ?? FALLBACK_CLINIC} />
     </>

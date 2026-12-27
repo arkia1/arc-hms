@@ -71,7 +71,8 @@ expected: Railway starts it again.
 
 ## 4. Website on Vercel
 
-Import the repository, set the root folder to `apps/web`, and add:
+Import the repository, set the root folder to `apps/web`.
+`apps/web/vercel.json` has the install and build commands. Add these variables:
 
 | Variable               | Value                          |
 | ---------------------- | ------------------------------ |
