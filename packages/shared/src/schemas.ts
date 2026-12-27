@@ -79,12 +79,14 @@ export const serviceSchema = z.object({
   description: z.string().trim().max(1000, 'Use at most 1000 characters.'),
 });
 
+/** Reads a number from a text field. An empty field is an error, not 0. */
 const wholeNumber = (min: number, max: number) =>
-  z.coerce
-    .number('Enter a number.')
-    .int('Enter a whole number.')
-    .min(min, `Enter ${min} or more.`)
-    .max(max, `Enter ${max} or less.`);
+  z
+    .string()
+    .trim()
+    .regex(/^\d+$/, 'Enter a whole number.')
+    .transform(Number)
+    .pipe(z.number().min(min, `Enter ${min} or more.`).max(max, `Enter ${max} or less.`));
 
 export const clinicSchema = z.object({
   name: required('the clinic name', 120),
