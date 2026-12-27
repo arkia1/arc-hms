@@ -33,9 +33,6 @@ export function SiteFooter({ clinic }: { clinic: Clinic }) {
           <Link className="underline underline-offset-4" href="/contact">
             Ask a question
           </Link>
-          <Link className="underline underline-offset-4" href="/login">
-            Log in
-          </Link>
         </nav>
         <p className="text-sm sm:col-span-2">
           In an emergency, call your local emergency number. Do not use this website.

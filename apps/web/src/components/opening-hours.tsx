@@ -17,7 +17,10 @@ export function OpeningHoursTable() {
             key={day.weekday}
             className={day.weekday === current ? 'bg-lemon-soft font-bold' : undefined}
           >
-            <th scope="row" className="border-b border-line px-2 py-1.5 text-left font-[inherit]">
+            <th
+              scope="row"
+              className="border-b border-line px-2 py-1.5 text-left [font-weight:inherit]"
+            >
               {WEEKDAYS[day.weekday]}
               {day.weekday === current && ' (today)'}
             </th>
