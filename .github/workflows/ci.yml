@@ -53,7 +53,7 @@ jobs:
       - run: pnpm test:integration
       - name: Use cases in a real browser
         run: pnpm test:e2e
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: browser-test-report
