@@ -36,6 +36,7 @@ export default tseslint.config(
     files: ['apps/api/**/*.ts'],
     rules: { '@typescript-eslint/consistent-type-imports': 'off' },
   },
+  { files: ['scripts/**'], rules: { 'no-console': 'off' } },
   {
     files: ['**/*.spec.ts'],
     rules: { '@typescript-eslint/no-empty-function': 'off' },

@@ -13,23 +13,30 @@ export function assertLocal(url: string): void {
   }
 }
 
-export function testDatabaseUrl(worker: number): string {
+function urlOf(name: string): string {
   const url = new URL(ADMIN_URL);
-  url.pathname = `/cms_test_${worker}`;
+  url.pathname = `/${name}`;
   return url.toString();
+}
+export const testDatabaseUrl = (worker: number) => urlOf(`cms_test_${worker}`);
+
+/** Creates an empty database and returns its address. The name always starts with cms_test_. */
+export async function createEmptyDatabase(suffix: string | number): Promise<string> {
+  assertLocal(ADMIN_URL);
+  const name = `cms_test_${suffix}`;
+  await withClient(ADMIN_URL, async (admin) => {
+    await admin.query(`drop database if exists ${name} with (force)`);
+    await admin.query(`create database ${name} template template0`);
+  });
+  return urlOf(name);
 }
 
 /**
- * Creates an empty database for one Jest worker and runs the real migrations on it. The local
+ * Creates a database for one Jest worker and runs the real migrations on it. The local
  * Supabase database that developers click around in is not touched.
  */
 export async function createTestDatabase(worker: number): Promise<void> {
-  assertLocal(ADMIN_URL);
-  await withClient(ADMIN_URL, async (admin) => {
-    await admin.query(`drop database if exists cms_test_${worker} with (force)`);
-    await admin.query(`create database cms_test_${worker} template template0`);
-  });
-  await withClient(testDatabaseUrl(worker), async (db) => {
+  await withClient(await createEmptyDatabase(worker), async (db) => {
     // The part of Supabase Auth that the migrations build on.
     await db.query(`create schema auth;
       create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb)`);
